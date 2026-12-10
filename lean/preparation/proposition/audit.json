@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list and zero are excluded. A single digit is a valid expansion but fails the later nonzero-position count.",
+      "clause": "positive-decimal-expansion",
+      "conclusion": "Every standard expansion satisfying the remaining assumptions is subject to the same two inclusive bounds on its digit sum.",
+      "definitions": "The list is least-significant first. Natural digits have lower bound zero and the strict upper bound ten supplies the decimal alphabet.",
+      "dependencies": "List Nat, List.getLast and base-ten evaluation are available through the frozen Mathlib import.",
+      "hypotheses": "The canonical list is nonempty and its last digit is nonzero, so the represented integer is positive and has no padding.",
+      "nonvacuity": "The source example 12 has canonical list [2,1], which is nonempty and has last digit 1 and both digits below 10.",
+      "quantifiers": "The target universally quantifies over every finite list of natural digits and gives an explicit nonemptiness witness.",
+      "scope_and_credit": "The domain comes from Wu and Lou’s positive-integer definition and their digit notation immediately after Definition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity permutation includes the original order. Leading-zero arrangements are included in the quantifier.",
+      "clause": "every-digit-permutation",
+      "conclusion": "Universal divisibility is an antecedent to the bounds. The theorem gives bounds for candidates already satisfying divisibility.",
+      "definitions": "List.Perm preserves the digit multiset and sum. Nat.ofDigits 10 evaluates each permuted list in base ten.",
+      "dependencies": "The clause uses Mathlib list permutations and decimal digit evaluation, with divisibility taken in the natural numbers.",
+      "hypotheses": "The divisor is digits.sum and the dividend is the integer value of the permuted list in the Niven definition.",
+      "nonvacuity": "The two permutations of the list of 12 evaluate to 12 and 21, each divisible by the common digit sum 3.",
+      "quantifiers": "For each canonical list, every list permuted from it is quantified over. Identity and arrangements of repeated digits are covered.",
+      "scope_and_credit": "Wu and Lou §2 supply the definition. Equation (39) expresses the same divisibility with one multiplier per arrangement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Internal and trailing zeros in the numeral retain their positions. Only zeros on the most significant end can be removed this way.",
+      "clause": "leading-zeros",
+      "conclusion": "Dropping leading zeros yields the same value whose divisibility is tested and leaves the digit sum unchanged.",
+      "definitions": "In the least-significant-first list, high-place zeros contribute zero both to the represented integer and to the digit sum.",
+      "dependencies": "Mathlib Nat.ofDigits 10 interprets positions arithmetically, implementing the leading-zero rule in equation (9).",
+      "hypotheses": "The nonzero highest-digit condition applies to the input. A quantified permutation may have zero in its highest position.",
+      "nonvacuity": "The source’s 120 family in §4.3 includes the permutation 012, which evaluates to 12 with digit sum 3.",
+      "quantifiers": "The digit-value convention applies to each permuted list, including arrangements whose highest positions are zero.",
+      "scope_and_credit": "Wu and Lou state this convention explicitly in equation (9) and use it throughout the decimal PINN definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two occurrences of the same digit count twice. Zero is ignored by the count and can witness an unequal value in the next clause.",
+      "clause": "two-nonzero-positions",
+      "conclusion": "The bound applies to PINN lists meeting this count and the separate unequal-value condition.",
+      "definitions": "The Boolean predicate tests each occurrence for a nonzero digit. List.countP counts occurrences by position.",
+      "dependencies": "List.countP and the Boolean comparison for natural digits implement the position count used by the target and upstream result.",
+      "hypotheses": "The count is at least two, implementing the exclusion of the single-nonzero family described in §8.4.",
+      "nonvacuity": "The source lists 12 in §5.1. Its two positions are both nonzero and its shared permutation digit sum is 3.",
+      "quantifiers": "The count restriction is imposed once on every canonical digit list and is invariant under permutation.",
+      "scope_and_credit": "Wu and Lou identify the single-nonzero family as trivial in §8.4. The general family allowing zeros is exhibited by Nka in Theorem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All constant lists are excluded, including every repdigit from equation (8). A list such as [0,1,1,1] can satisfy both digit restrictions.",
+      "clause": "two-unequal-digit-values",
+      "conclusion": "The frozen inequalities concern the non-repdigit case under this hypothesis and the independent nonzero-position count.",
+      "definitions": "Repdigits have the same value in every position. Two unequal member values express that the input list is nonconstant.",
+      "dependencies": "List membership and natural-number inequality encode unequal values directly. The fixed upstream result uses the identical hypothesis.",
+      "hypotheses": "The two unequal values may include zero. Their witnesses are independent of the positions used for the nonzero count.",
+      "nonvacuity": "The source example 120 has different digit values and a zero. The example 1110 from §6.1 has repeated nonzero digits and a zero.",
+      "quantifiers": "For each candidate list there must exist two member values that differ. This existence is a hypothesis of the universal bound.",
+      "scope_and_credit": "The paper names the equation (8) repdigits. The registered target restricts to all non-repdigits and leaves the wider repdigit reading outside its scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at either endpoint satisfies the target. The required conclusion is the interval bound for all admissible inputs.",
+      "clause": "closed-digit-sum-interval",
+      "conclusion": "The conjunction states that s is at least 3 and at most 81, precisely the closed interval in the manuscript.",
+      "definitions": "The variable s is the sum of the original digits and equals the sum for every rearrangement.",
+      "dependencies": "The interval uses natural-number inequalities. The pinned downstream citation projects the two inequalities from the upstream result.",
+      "hypotheses": "The endpoints are asserted under positivity, canonical decimal digits, permutation divisibility and both scope restrictions.",
+      "nonvacuity": "The source lists 12 and 21, which meet all hypotheses and attain the lower endpoint, giving admissible inputs.",
+      "quantifiers": "The question is fixed in the positive direction as a universal implication over digit lists of unrestricted finite length.",
+      "scope_and_credit": "Wu and Lou pose the absence of exceptions in §8.4. TrureTuring result at the fixed revision proves both inequalities within the non-repdigit scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c82fadd2a08b2f9e87f9630fa34756807c1925c715c7eeead7517056330b236",
+  "repository": "lean4human/L4H-20261210-043551-1A77-wu-lou-permutation-invariant-niven-digit-sum-bound",
+  "reviewer_operation": "site-review-hgoHb3VtTtVRidmIpYnlv6y0_3J_RJmGcWZjyulJ3y0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target account for the canonical positive decimal domain, all digit permutations with leading zeros ignored, the two nonzero positions, the unequal digit values and both inclusive bounds. Definition 1 and equation (9) justify the digit interpretation. Section 8.4 supplies the interval and the exclusions. The registered non-repdigit condition is explicit in both languages and excludes all repdigits, including the narrower family named in equation (8). Wu and Lou conjecture the interval and TrureTuring proves it for the registered scope.",
+  "source_digest": "7fadec809554b048e195c7a572f51c399658a82e67e1efef93fe5a1f272d5716",
+  "target_id": "proposition"
+}

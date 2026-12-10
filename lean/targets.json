@@ -24,6 +24,30 @@
           "value": "即使十进制位数没有上限，这个界仍把所考察整数的数位和限制在固定区间 $[3,81]$ 内。"
         }
       },
+      "review": {
+        "boundary_cases": "Permuted leading zeros have no effect on the value or sum. A zero can witness unequal values, and multiple occurrences of one nonzero value can meet the count bound. Both numerical endpoints are included.",
+        "correspondence": {
+          "conclusion": "For every digit list meeting all hypotheses, the digit sum is at least 3 and at most 81. Both inequalities are inclusive, as in §8.4.",
+          "correspondence": "List.Perm ranges over arrangements of the same multiset, so duplicates and the identity arrangement are included and the divisor is the same sum for all arrangements. The two inequalities on digits.sum match the two inclusive signs in the frozen statement.",
+          "definitions": "Definition 1 in §2 quantifies over every digit permutation of a positive integer. Section 4.3, equation (9), discards leading zeros. The frozen list is least-significant-digit first, and Nat.ofDigits 10 assigns zero to high-place zeros.",
+          "hypotheses": "The domain is a canonical positive decimal expansion with all digits less than ten. The sum divides every permuted value. At least two positions have nonzero entries, and two entries have unequal values. The unequal pair may include zero.",
+          "reviewer": "site-review-hgoHb3VtTtVRidmIpYnlv6y0_3J_RJmGcWZjyulJ3y0",
+          "scope": "Section 8.4 explicitly mentions the repdigits in equation (8). The registered case excludes every repdigit and every number with only one nonzero digit position. Possible repdigits outside (8) belong to the separate repdigit scope. Section 3 Question 8 asks a broader question about digit-sum conditions.",
+          "source_statement": "In §8.4, p. 12, Wu and Lou conjecture that the observed digit-sum interval from 3 to 81 has no exceptions beyond the exclusions in that paragraph. The title and references are explicit about the non-repdigit restriction."
+        },
+        "dependencies": "The frozen target imports Mathlib for List.Perm, List.countP, natural-number divisibility and Nat.ofDigits. The separate proof packages the hypotheses into DecimalPINN and projects the interval from the pinned result.",
+        "domains": "There is no digit-length cap. List Nat represents a finite sequence of natural digits from 0 through 9. Nonemptiness and a nonzero last list element select the usual expansion of a positive integer before permutation.",
+        "evidence": {
+          "audit_sha256": "cafafb1e56d69fbf3329b3cfd75c11eb256eda7aac504eff8e03a18218b82fbb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c82fadd2a08b2f9e87f9630fa34756807c1925c715c7eeead7517056330b236"
+        },
+        "nonvacuity": "The source lists 12 and 21 in §5.1, equation (12). Both are divisible by their common digit sum 3. The list [2,1] therefore satisfies the two nonzero positions and two unequal values, and attains the lower endpoint.",
+        "preparer": "site-publication-138fad276e578b38ea859a2f67e873f4ef89a6b1",
+        "reviewer": "site-review-hgoHb3VtTtVRidmIpYnlv6y0_3J_RJmGcWZjyulJ3y0",
+        "source_sha256": "7fadec809554b048e195c7a572f51c399658a82e67e1efef93fe5a1f272d5716",
+        "target_digest": "76e78262072dfc925afb8e7fe48826bad281af5a16e9ed22a812f5c3950094a6"
+      },
       "source": {
         "authors": [
           "Huiling Wu",
@@ -35,7 +59,7 @@
         "revision": "138fad276e578b38ea859a2f67e873f4ef89a6b1",
         "sha256": "7fadec809554b048e195c7a572f51c399658a82e67e1efef93fe5a1f272d5716"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "76e78262072dfc925afb8e7fe48826bad281af5a16e9ed22a812f5c3950094a6"
     }
   }

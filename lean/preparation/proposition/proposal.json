@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the usual finite base-ten expansion of a positive integer, with a nonzero most significant digit.",
+      "id": "positive-decimal-expansion",
+      "lean_fragment": "  ∀ (digits : List Nat) (nonempty : digits ≠ []),\n    digits.getLast nonempty ≠ 0 →\n    (∀ x ∈ digits, x < 10) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $N$ is a decimal permutation-invariant Niven number if every permutation of the digits of $N$ gives an integer divisible by their sum $s$.",
+      "id": "every-digit-permutation",
+      "lean_fragment": "(∀ permuted : List Nat, permuted.Perm digits → digits.sum ∣ Nat.ofDigits 10 permuted) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Leading zeros created by a permutation are discarded.",
+      "id": "leading-zeros",
+      "lean_fragment": "Nat.ofDigits 10 permuted",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least two digit positions of such a number $N$ are nonzero",
+      "id": "two-nonzero-positions",
+      "lean_fragment": "2 ≤ digits.countP (· != 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least two of its digits have different values.",
+      "id": "two-unequal-digit-values",
+      "lean_fragment": "(∃ a ∈ digits, ∃ b ∈ digits, a ≠ b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that $3\\le s\\le81$?",
+      "id": "closed-digit-sum-interval",
+      "lean_fragment": "3 ≤ digits.sum ∧ digits.sum ≤ 81",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-138fad276e578b38ea859a2f67e873f4ef89a6b1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the inclusive bounds for every decimal PINN with at least two nonzero positions and at least two unequal digit values. The cited TrureTuring theorem proves this entire restricted statement.",
+      "credit": "Huiling Wu and Senyue Lou formulate the interval conjecture in arXiv:2508.01611v3, §8.4, and state divisibility by three after the single-nonzero family is excluded. TrureTuring supplies the complete Lean proof for the scope registered here.",
+      "motivation": "A decimal PINN stays divisible by its digit sum under every rearrangement. Wu and Lou ask whether the observed bounds on that sum hold after the stated exclusions, including at arbitrarily large digit lengths.",
+      "statement": "A positive integer $N$ is a decimal permutation-invariant Niven number if every permutation of the digits of $N$ gives an integer divisible by their sum $s$. Leading zeros created by a permutation are discarded.\n\nSuppose at least two digit positions of such a number $N$ are nonzero and at least two of its digits have different values. Is it true that $3\\le s\\le81$?",
+      "title": "Wu–Lou digit-sum conjecture for nontrivial non-repdigit permutation-invariant Niven numbers"
+    },
+    "zh": {
+      "contribution": "冻结命题断言，每个至少有两个非零数位且数位值不全相同的十进制置换不变尼文数，其数位和在闭区间 $[3,81]$ 内。所引 TrureTuring 定理覆盖这一限定范围。",
+      "credit": "Huiling Wu 和 Senyue Lou 在 arXiv:2508.01611v3 第 8.4 节提出区间猜想，并陈述排除仅有一个非零数位的情形后数位和可被 3 整除。TrureTuring 给出本站所录范围的完整 Lean 证明。",
+      "motivation": "十进制置换不变尼文数在任何数位置换后仍可被同一数位和整除。Wu 和 Lou 在排除所述例外族后追问，观察到的数位和界是否对任意位数成立。",
+      "statement": "设正整数 $N$ 的十进制数位之和为 $s$。如果任意排列 $N$ 的数位后所得的整数都能被 $s$ 整除，就称 $N$ 为十进制置换不变尼文数。置换产生的前导零按通常规则略去。\n\n设 $N$ 是这样的数，且至少有两个数位为非零，并且至少有两个数位的值不同。是否总有 $3\\le s\\le81$？",
+      "title": "Wu–Lou 关于非平凡且数位不全相同的置换不变尼文数的数位和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043551-1A77-wu-lou-permutation-invariant-niven-digit-sum-bound",
+  "review_scope": {
+    "boundary_cases": "Permuted leading zeros have no effect on the value or sum. A zero can witness unequal values, and multiple occurrences of one nonzero value can meet the count bound. Both numerical endpoints are included.",
+    "correspondence": {
+      "conclusion": "For every digit list meeting all hypotheses, the digit sum is at least 3 and at most 81. Both inequalities are inclusive, as in §8.4.",
+      "correspondence": "List.Perm ranges over arrangements of the same multiset, so duplicates and the identity arrangement are included and the divisor is the same sum for all arrangements. The two inequalities on digits.sum match the two inclusive signs in the frozen statement.",
+      "definitions": "Definition 1 in §2 quantifies over every digit permutation of a positive integer. Section 4.3, equation (9), discards leading zeros. The frozen list is least-significant-digit first, and Nat.ofDigits 10 assigns zero to high-place zeros.",
+      "hypotheses": "The domain is a canonical positive decimal expansion with all digits less than ten. The sum divides every permuted value. At least two positions have nonzero entries, and two entries have unequal values. The unequal pair may include zero.",
+      "reviewer": "site-review-hgoHb3VtTtVRidmIpYnlv6y0_3J_RJmGcWZjyulJ3y0",
+      "scope": "Section 8.4 explicitly mentions the repdigits in equation (8). The registered case excludes every repdigit and every number with only one nonzero digit position. Possible repdigits outside (8) belong to the separate repdigit scope. Section 3 Question 8 asks a broader question about digit-sum conditions.",
+      "source_statement": "In §8.4, p. 12, Wu and Lou conjecture that the observed digit-sum interval from 3 to 81 has no exceptions beyond the exclusions in that paragraph. The title and references are explicit about the non-repdigit restriction."
+    },
+    "dependencies": "The frozen target imports Mathlib for List.Perm, List.countP, natural-number divisibility and Nat.ofDigits. The separate proof packages the hypotheses into DecimalPINN and projects the interval from the pinned result.",
+    "domains": "There is no digit-length cap. List Nat represents a finite sequence of natural digits from 0 through 9. Nonemptiness and a nonzero last list element select the usual expansion of a positive integer before permutation.",
+    "nonvacuity": "The source lists 12 and 21 in §5.1, equation (12). Both are divisible by their common digit sum 3. The list [2,1] therefore satisfies the two nonzero positions and two unequal values, and attains the lower endpoint.",
+    "preparer": "site-publication-138fad276e578b38ea859a2f67e873f4ef89a6b1",
+    "reviewer": "site-review-hgoHb3VtTtVRidmIpYnlv6y0_3J_RJmGcWZjyulJ3y0",
+    "source_sha256": "7fadec809554b048e195c7a572f51c399658a82e67e1efef93fe5a1f272d5716",
+    "target_digest": "76e78262072dfc925afb8e7fe48826bad281af5a16e9ed22a812f5c3950094a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Huiling Wu",
+      "Senyue Lou"
+    ],
+    "locator": "arXiv:2508.01611v3, §8.4, p. 12, last two sentences, “We conjecture that no exceptions exist beyond these cases.” Definition 1 in §2, p. 2, defines a PINN. This entry restricts the bound to numbers with at least two nonzero positions and excludes all repdigits. The source sentence expressly mentions the repdigits in (8).",
+    "path": "README.md",
+    "prior_credit": "Wu and Lou state divisibility by three for PINNs outside the single-nonzero-digit family in §8.4. This gives the lower bound by positivity. The same paragraph conjectures the absence of exceptions to the observed interval after its exclusions. TrureTuring proves both bounds for the non-repdigit scope of this entry in D5.S1.Digit.Admissibility.WuLouPermutationInvariantNivenDigitSum.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "138fad276e578b38ea859a2f67e873f4ef89a6b1",
+    "sha256": "7fadec809554b048e195c7a572f51c399658a82e67e1efef93fe5a1f272d5716"
+  },
+  "source_digest": "7fadec809554b048e195c7a572f51c399658a82e67e1efef93fe5a1f272d5716",
+  "sources": {
+    "README.md": {
+      "sha256": "7fadec809554b048e195c7a572f51c399658a82e67e1efef93fe5a1f272d5716"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (digits : List Nat) (nonempty : digits ≠ []),\n    digits.getLast nonempty ≠ 0 →\n    (∀ x ∈ digits, x < 10) →\n    (∀ permuted : List Nat, permuted.Perm digits → digits.sum ∣ Nat.ofDigits 10 permuted) →\n    2 ≤ digits.countP (· != 0) →\n    (∃ a ∈ digits, ∃ b ∈ digits, a ≠ b) →\n    3 ≤ digits.sum ∧ digits.sum ≤ 81\n",
+    "state": "preparing",
+    "target_digest": "76e78262072dfc925afb8e7fe48826bad281af5a16e9ed22a812f5c3950094a6"
+  },
+  "target_id": "proposition"
+}
