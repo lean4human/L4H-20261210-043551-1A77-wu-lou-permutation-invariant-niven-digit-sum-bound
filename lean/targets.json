@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043551-1A77-wu-lou-permutation-invariant-niven-digit-sum-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A positive integer $N$ is a decimal permutation-invariant Niven number if every permutation of the digits of $N$ gives an integer divisible by their sum $s$. Leading zeros created by a permutation are discarded.\n\nSuppose at least two digit positions of such a number $N$ are nonzero and at least two of its digits have different values. Is it true that $3\\le s\\le81$?",
+          "title": "Wu–Lou digit-sum conjecture for nontrivial non-repdigit permutation-invariant Niven numbers",
+          "value": "The bound confines the digit sums to a fixed interval $[3,81]$ even as the number of digits grows without bound."
+        },
+        "zh": {
+          "statement": "设正整数 $N$ 的十进制数位之和为 $s$。如果任意排列 $N$ 的数位后所得的整数都能被 $s$ 整除，就称 $N$ 为十进制置换不变尼文数。置换产生的前导零按通常规则略去。\n\n设 $N$ 是这样的数，且至少有两个数位为非零，并且至少有两个数位的值不同。是否总有 $3\\le s\\le81$？",
+          "title": "Wu–Lou 关于非平凡且数位不全相同的置换不变尼文数的数位和猜想",
+          "value": "即使十进制位数没有上限，这个界仍把所考察整数的数位和限制在固定区间 $[3,81]$ 内。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Huiling Wu",
+          "Senyue Lou"
+        ],
+        "locator": "arXiv:2508.01611v3, §8.4, p. 12, last two sentences, “We conjecture that no exceptions exist beyond these cases.” Definition 1 in §2, p. 2, defines a PINN. This entry restricts the bound to numbers with at least two nonzero positions and excludes all repdigits. The source sentence expressly mentions the repdigits in (8).",
+        "path": "README.md",
+        "prior_credit": "Wu and Lou state divisibility by three for PINNs outside the single-nonzero-digit family in §8.4. This gives the lower bound by positivity. The same paragraph conjectures the absence of exceptions to the observed interval after its exclusions. TrureTuring proves both bounds for the non-repdigit scope of this entry in D5.S1.Digit.Admissibility.WuLouPermutationInvariantNivenDigitSum.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "138fad276e578b38ea859a2f67e873f4ef89a6b1",
+        "sha256": "7fadec809554b048e195c7a572f51c399658a82e67e1efef93fe5a1f272d5716"
+      },
+      "state": "preparing",
+      "target_digest": "76e78262072dfc925afb8e7fe48826bad281af5a16e9ed22a812f5c3950094a6"
+    }
+  }
 }
